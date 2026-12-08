@@ -1,0 +1,165 @@
+<!--
+File: student_form.html
+Purpose: Provide the student registration form
+The submitted information is sent to Django for validation.
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information</title>
+
+    <style>
+        /* Style for page currently sets center in a container */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 550px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #234b70;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            margin-top: 5px;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .choice input {
+            width: auto;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #234b70;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Student Registration Form -->
+<div class="container">
+
+    <h1>Student Information Form</h1>
+
+    <!-- send the information to Django for processing-->
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Require info -->
+        <label>Student Name:</label>
+        <input type="text" name="student_name"
+               value="{{ student_name|default:'' }}">
+
+        {% if name_error %}
+            <div class="error">{{ name_error }}</div>
+        {% endif %}
+
+        <label>Student ID:</label>
+        <input type="text" name="student_id"
+               value="{{ student_id|default:'' }}">
+
+        {% if id_error %}
+            <div class="error">{{ id_error }}</div>
+        {% endif %}
+        
+        <!-- Student academic information -->
+        <label>Major:</label>
+        <select name="major">
+            <option value="">Select Major</option>
+            <option value="Business" {% if major == "Business" %}selected{% endif %}>Business</option>
+            <option value="Computer Science" {% if major == "Computer Science" %}selected{% endif %}>Computer Science</option>
+            <option value="Engineering" {% if major == "Engineering" %}selected{% endif %}>Engineering</option>
+            <option value="Information Technology" {% if major == "Information Technology" %}selected{% endif %}>Information Technology</option>
+            <option value="Other" {% if major == "Other" %}selected{% endif %}>Other</option>
+        </select>
+
+        <!-- Displays an error if no major is selected -->
+        {% if major_error %}
+            <div class="error">{{ major_error }}</div>
+        {% endif %}
+
+        <label>Class Standing:</label>
+        <div class="choice">
+            <input type="radio" name="class_standing"
+                   value="Freshman"> Freshman
+
+            <input type="radio" name="class_standing"
+                   value="Sophomore"> Sophomore
+
+            <input type="radio" name="class_standing"
+                   value="Junior"> Junior
+
+            <input type="radio" name="class_standing"
+                   value="Senior"> Senior
+        </div>
+
+        <!-- allow multiple choices -->
+        <label>Programming Languages Known:</label>
+        <div class="choice">
+            <input type="checkbox" name="languages"
+                   value="Python"> Python
+
+            <input type="checkbox" name="languages"
+                   value="Java"> Java
+
+            <input type="checkbox" name="languages"
+                   value="C++"> C++
+
+            <input type="checkbox" name="languages"
+                   value="JavaScript"> JavaScript
+        </div>
+
+        <label>Expected Graduation Year:</label>
+
+        <select name="graduation_year">
+            <option value="">Select Graduation Year</option>
+            {% for year in years %}
+                <option value="{{ year }}">{{ year }}</option>
+            {% endfor %}
+        </select>
+
+        {% if graduation_error %}
+            <div class="error">{{ graduation_error }}</div>
+        {% endif %}
+
+        <label>Comments:</label>
+        <textarea name="comments" rows="4"></textarea>
+        <!-- Sends complete form to Django -->
+        <button type="submit">Submit</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

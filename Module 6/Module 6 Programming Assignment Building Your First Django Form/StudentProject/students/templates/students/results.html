@@ -1,0 +1,108 @@
+<!--
+File: results.html
+Purpose: Displays a student registration summary after the form 
+has been successfully submitted and validated by Django.
+It presents the info from students into a organized format.
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Summary</title>
+
+    <style>
+        /* keep the format the same as student info form */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 550px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #234b70;
+            text-align: center;
+        }
+
+        p {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        strong {
+            color: #234b70;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            background-color: #234b70;
+            padding: 10px 15px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!--main container for displaying the student infomation-->
+<div class="container">
+
+    <!-- display submitted registration details-->
+    <h1>Student Registration Summary</h1>
+
+    <p>
+        <strong>Student Name:</strong>
+        {{ student_name }}
+    </p>
+
+    <p>
+        <strong>Student ID:</strong>
+        {{ student_id }}
+    </p>
+
+    <p>
+        <strong>Major:</strong>
+        {{ major }}
+    </p>
+
+    <p>
+        <strong>Class Standing:</strong>
+        {{ class_standing }}
+    </p>
+
+    <p>
+        <strong>Programming Languages:</strong>
+
+        {% for language in languages %}
+            {{ language }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            None selected
+        {% endfor %}
+    </p>
+
+    <p>
+        <strong>Expected Graduation:</strong>
+        {{ graduation_year }}
+    </p>
+
+    <p>
+        <strong>Comments:</strong>
+        {{ comments|default:"No comments provided." }}
+    </p>
+
+    <!--allow users to return to registration form-->
+    <a href="{% url 'student_form' %}">Back to Form</a>
+
+</div>
+
+</body>
+</html>
